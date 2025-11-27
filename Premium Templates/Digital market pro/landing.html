@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Digital Market Pro</title>
+
+<style>
+/* ---------- ROOT THEME VARIABLES --------- */
+:root {
+  --bg: #f4f4f8;
+  --text: #222;
+  --accent: #7a5cff;
+  --card: rgba(255, 255, 255, 0.7);
+  --nav-bg: rgba(255, 255, 255, 0.55);
+  --shadow: rgba(0, 0, 0, 0.1);
+}
+
+body.dark {
+  --bg: #0e0e0e;
+  --text: #f5f5f5;
+  --accent: #00eaff;
+  --card: rgba(20, 20, 20, 0.6);
+  --nav-bg: rgba(20,20,20,0.4);
+}
+
+body.neon {
+  --bg: #020011;
+  --text: #fff;
+  --accent: #ff00ff;
+  --card: rgba(80,0,150,0.35);
+  --nav-bg: rgba(20,0,60,0.45);
+}
+
+/* ---------- GLOBAL --------- */
+body {
+  margin: 0;
+  background: var(--bg);
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+  transition: 0.3s;
+}
+
+/* ---------- NAVBAR --------- */
+header {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 18px 40px;
+  backdrop-filter: blur(15px);
+  background: var(--nav-bg);
+  border-bottom: 1px solid var(--accent);
+  box-shadow: 0 0 20px var(--accent);
+  z-index: 1000;
+}
+
+/* logo */
+.logo svg {
+  width: 50px;
+  height: 50px;
+  fill: var(--accent);
+  filter: drop-shadow(0 0 6px var(--accent));
+}
+
+/* desktop menu */
+nav {
+  display: flex;
+  gap: 35px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+}
+
+/* right tools */
+.header-tools {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* dropdown */
+select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--card);
+  backdrop-filter: blur(10px);
+  font-weight: 600;
+}
+
+/* theme button */
+.theme-btn {
+  padding: 8px 16px;
+  border-radius: 6px;
+  border: 1px solid var(--accent);
+  background: var(--card);
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* mobile toggle */
+.menu-btn {
+  background: none;
+  border: none;
+  display: none;
+}
+
+.menu-btn svg {
+  width: 35px;
+  height: 35px;
+  fill: var(--text);
+}
+
+/* mobile nav */
+.mobile-nav {
+  display: none;
+  flex-direction: column;
+  background: var(--nav-bg);
+  padding: 20px;
+  backdrop-filter: blur(15px);
+}
+
+.mobile-nav a {
+  padding: 12px 0;
+  text-decoration: none;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 500;
+  border-bottom: 1px solid var(--accent);
+}
+
+/* ---------- HERO --------- */
+.hero {
+  text-align: center;
+  padding: 120px 20px;
+}
+
+.hero h1 {
+  font-size: 58px;
+  font-weight: 800;
+  background: linear-gradient(90deg, var(--accent), #009dff);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.hero p {
+  font-size: 20px;
+  margin-top: -10px;
+  opacity: 0.8;
+}
+
+/* svg animated btn */
+.svg-button {
+  margin-top: 30px;
+  padding: 0;
+  border: none;
+  background: none;
+  position: relative;
+  cursor: pointer;
+}
+
+.svg-button svg rect {
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-dasharray: 300;
+  stroke-dashoffset: 300;
+  transition: 0.6s ease;
+}
+
+.svg-button:hover rect {
+  stroke-dashoffset: 0;
+}
+
+.svg-button span {
+  position: absolute;
+  left: 40px;
+  top: 18px;
+  color: var(--text);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+/* ---------- CARDS --------- */
+.cards {
+  padding: 70px;
+  display: grid;
+  gap: 30px;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+}
+
+.card {
+  background: var(--card);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--accent);
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 22px var(--accent);
+}
+
+.card svg {
+  width: 45px;
+  height: 45px;
+  fill: var(--accent);
+  margin-bottom: 12px;
+}
+
+/* ---------- FOOTER --------- */
+footer {
+  text-align: center;
+  padding: 35px;
+  opacity: 0.6;
+  border-top: 1px solid var(--accent);
+}
+
+/* ---------- RESPONSIVE --------- */
+@media (max-width: 768px) {
+  nav {
+    display: none;
+  }
+  .menu-btn {
+    display: block;
+  }
+  .mobile-nav {
+    display: none;
+  }
+  .mobile-nav.active {
+    display: flex;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <svg viewBox="0 0 64 64"><path d="M10 32 L32 6 L54 32 L32 58 Z"/></svg>
+  </div>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Pricing</a>
+    <a href="#">Tools</a>
+    <a href="#">AI Suite</a>
+    <a href="login.html">Login</a>
+  </nav>
+
+  <div class="header-tools">
+    <select id="lang" onchange="changeLang()">
+      <option value="en">English</option>
+      <option value="hi">Hindi</option>
+      <option value="es">Spanish</option>
+    </select>
+
+    <button class="theme-btn" onclick="cycleTheme()">Theme</button>
+
+    <button class="menu-btn" onclick="toggleMenu()">
+      <svg viewBox="0 0 24 24">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+    </button>
+  </div>
+</header>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#">Home</a>
+  <a href="#">Pricing</a>
+  <a href="#">Tools</a>
+  <a href="#">AI Suite</a>
+  <a href="login.html">Login</a>
+</div>
+
+<section class="hero">
+  <h1 id="heroTitle">Digital Market Pro</h1>
+  <p id="heroDesc">AI-powered analytics, smart funnels & real conversion intelligence.</p>
+
+  <button class="svg-button">
+    <svg width="220" height="60">
+      <rect x="5" y="5" width="210" height="50" fill="none"/>
+    </svg>
+    <span id="btnStart">Get Started</span>
+  </button>
+</section>
+
+<section class="cards">
+  <div class="card">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 3h18v4H3zM3 10h18v11H3z"/>
+    </svg>
+    <h3 id="c1">Ad Insights</h3>
+    <p id="c1d">Real-time campaign ROI tracking & predictive analytics.</p>
+  </div>
+
+  <div class="card">
+    <svg viewBox="0 0 24 24">
+      <path d="M4 22h16V2z"/>
+    </svg>
+    <h3 id="c2">Funnel Analysis</h3>
+    <p id="c2d">Spot drop-offs, optimize steps, boost lead progression.</p>
+  </div>
+
+  <div class="card">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 12l7-9 7 9-7 9z"/>
+    </svg>
+    <h3 id="c3">Conversion Boost</h3>
+    <p id="c3d">AI-powered prediction tools to maximize conversions.</p>
+  </div>
+</section>
+
+<footer>
+  © 2025 Digital Market Pro • All Rights Reserved
+</footer>
+
+<script>
+/* ---------- MOBILE NAV ---------- */
+function toggleMenu() {
+  document.getElementById("mobileNav").classList.toggle("active");
+}
+
+/* ---------- THEME SWITCH ---------- */
+function cycleTheme() {
+  const body = document.body;
+
+  if (!localStorage.theme) localStorage.theme = "light";
+  const current = localStorage.theme;
+
+  if (current === "light") {
+    body.classList.add("dark");
+    localStorage.theme = "dark";
+  } 
+  else if (current === "dark") {
+    body.classList.remove("dark");
+    body.classList.add("neon");
+    localStorage.theme = "neon";
+  } 
+  else {
+    body.classList.remove("neon");
+    localStorage.theme = "light";
+  }
+}
+
+/* ---------- LANGUAGE SYSTEM ---------- */
+const langData = {
+  en: {
+    heroTitle: "Digital Market Pro",
+    heroDesc: "AI-powered analytics, smart funnels & real conversion intelligence.",
+    btnStart: "Get Started",
+    c1: "Ad Insights",
+    c1d: "Real-time campaign ROI tracking & predictive analytics.",
+    c2: "Funnel Analysis",
+    c2d: "Spot drop-offs, optimize steps, boost lead progression.",
+    c3: "Conversion Boost",
+    c3d: "AI-powered prediction tools to maximize conversions.",
+  },
+  hi: {
+    heroTitle: "डिजिटल मार्केट प्रो",
+    heroDesc: "AI आधारित एनालिटिक्स, स्मार्ट फ़नल्स और असली कन्वर्ज़न इंटेलिजेंस।",
+    btnStart: "शुरू करें",
+    c1: "विज्ञापन इनसाइट्स",
+    c1d: "रियल-टाइम ROI ट्रैकिंग और प्रेडिक्टिव एनालिसिस।",
+    c2: "फ़नल विश्लेषण",
+    c2d: "ड्रॉप-ऑफ़ पहचानें और स्टेप्स को बेहतर बनाएं।",
+    c3: "कन्वर्ज़न बूस्ट",
+    c3d: "AI आधारित कन्वर्ज़न भविष्यवाणी टूल्स।",
+  },
+  es: {
+    heroTitle: "Digital Market Pro",
+    heroDesc: "Analítica con IA, embudos inteligentes y conversión avanzada.",
+    btnStart: "Comenzar",
+    c1: "Información de Anuncios",
+    c1d: "Seguimiento ROI en tiempo real y análisis predictivo.",
+    c2: "Análisis del Funnel",
+    c2d: "Detecta caídas y optimiza cada paso.",
+    c3: "Aumento de Conversión",
+    c3d: "IA para maximizar conversiones.",
+  }
+};
+
+function changeLang() {
+  let l = document.getElementById("lang").value;
+  let d = langData[l];
+
+  document.getElementById("heroTitle").innerText = d.heroTitle;
+  document.getElementById("heroDesc").innerText = d.heroDesc;
+  document.getElementById("btnStart").innerText = d.btnStart;
+
+  document.getElementById("c1").innerText = d.c1;
+  document.getElementById("c1d").innerText = d.c1d;
+
+  document.getElementById("c2").innerText = d.c2;
+  document.getElementById("c2d").innerText = d.c2d;
+
+  document.getElementById("c3").innerText = d.c3;
+  document.getElementById("c3d").innerText = d.c3d;
+}
+</script>
+</body>
+</html>

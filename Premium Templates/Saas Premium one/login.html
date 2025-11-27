@@ -1,0 +1,60 @@
+
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Login</title>
+<style>
+/* minimal styles, reuse theme variables from earlier */
+:root{--bg:#fff;--text:#111;--card:#f8fafc;--accent:#2563eb}
+[data-theme="dark"]{--bg:#0b1220;--text:#e6eef8;--card:#071226;--accent:#60a5fa}
+[data-theme="neon"]{--bg:#040407;--text:#ecf0ff;--card:rgba(0,0,0,0.35);--accent:#00ffd5}
+body{background:var(--bg); color:var(--text); font-family:Inter,system-ui,Arial;display:flex;align-items:center;justify-content:center;height:100vh;margin:0}
+.card{background:var(--card);padding:2rem;border-radius:12px; width:380px; box-shadow:0 8px 30px rgba(0,0,0,0.08)}
+input{width:100%;padding:.6rem;margin:0.5rem 0;border-radius:8px;border:1px solid #e6e6e6}
+button{width:100%;padding:.7rem;border-radius:8px;border:0;background:var(--accent);color:#fff}
+.small{font-size:.9rem;color:var(--muted)}
+.controls{display:flex;gap:.5rem;justify-content:space-between;margin-bottom:1rem}
+</style>
+</head>
+<body>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <strong>SaaSLab</strong>
+      <div>
+        <button class="theme-toggle">Theme</button>
+      </div>
+    </div>
+
+    <h2 data-i18n="login">Login</h2>
+    <div class="controls">
+      <div><button data-lang="en">EN</button><button data-lang="hi">HI</button><button data-lang="es">ES</button></div>
+      <a href="saas-landing.html">Back</a>
+    </div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <label data-i18n="email">Email</label>
+      <input id="email" type="email" required />
+      <label data-i18n="password">Password</label>
+      <input id="password" type="password" required />
+      <div style="margin-top:.5rem"><button type="submit" data-i18n="login">Login</button></div>
+    </form>
+
+    <div style="margin-top:1rem;display:flex;justify-content:space-between;">
+      <a href="saas-register.html" data-i18n="register">Register</a>
+      <a href="saas-forgot.html" data-i18n="forgot">Forgot Password?</a>
+    </div>
+  </div>
+
+<script>
+// reuse the same theme+i18n logic (paste previous script)
+const THEMES=['light','dark','neon'];
+function applyTheme(theme){document.documentElement.setAttribute('data-theme',theme);localStorage.setItem('site-theme',theme);}
+function toggleTheme(){const cur=localStorage.getItem('site-theme')||'light';applyTheme(THEMES[(THEMES.indexOf(cur)+1)%THEMES.length]);}
+const translations={en:{login:"Login",email:"Email",password:"Password",register:"Register",forgot:"Forgot Password?"},hi:{login:"लॉगिन",email:"ईमेल",password:"पासवर्ड",register:"रजिस्टर",forgot:"पासवर्ड भूल गए?"},es:{login:"Iniciar sesión",email:"Correo",password:"Contraseña",register:"Registrar",forgot:"¿Olvidaste tu contraseña?"}};
+function applyLang(l){localStorage.setItem('site-lang',l);document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.getAttribute('data-i18n'); if(translations[l]&&translations[l][k]) el.textContent=translations[l][k];});}
+document.addEventListener('DOMContentLoaded',()=>{applyTheme(localStorage.getItem('site-theme')||'light');applyLang(localStorage.getItem('site-lang')||'en');document.querySelectorAll('.theme-toggle').forEach(b=>b.addEventListener('click',toggleTheme));document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',e=>applyLang(e.currentTarget.getAttribute('data-lang'))));});
+function handleLogin(e){e.preventDefault(); alert('simulate login — replace with API call');}
+</script>
+</body>
+</html>
